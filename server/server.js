@@ -13,7 +13,11 @@ const server = http.createServer(app);
 
 const allowedOrigins = process.env.ALLOWED_ORIGINS 
   ? process.env.ALLOWED_ORIGINS.split(',') 
-  : ['http://localhost:5173', 'http://127.0.0.1:5173', 'https://praveenlms.vercel.app'];
+  : [
+      'http://localhost:5173', 'http://127.0.0.1:5173',
+      'http://localhost:5137', 'http://127.0.0.1:5137',
+      'https://praveenlms.vercel.app'
+    ];
 
 // Configure CORS to allow our local React dev server and Vercel production site
 app.use(cors({
