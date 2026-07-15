@@ -11,9 +11,13 @@ dotenv.config();
 const app = express();
 const server = http.createServer(app);
 
-// Configure CORS to allow our local React dev server
+const allowedOrigins = process.env.ALLOWED_ORIGINS 
+  ? process.env.ALLOWED_ORIGINS.split(',') 
+  : ['http://localhost:5173', 'http://127.0.0.1:5173', 'https://praveenlms.vercel.app'];
+
+// Configure CORS to allow our local React dev server and Vercel production site
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+  origin: allowedOrigins,
   credentials: true
 }));
 
@@ -33,7 +37,7 @@ app.get('/', (req, res) => {
 // Socket.io for real-time live classes, attendance triggers, and student-faculty chat
 const io = new Server(server, {
   cors: {
-    origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: allowedOrigins,
     methods: ['GET', 'POST'],
     credentials: true
   }

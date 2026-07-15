@@ -78,7 +78,7 @@ export default function Dashboard() {
 
   // WebSockets setup
   useEffect(() => {
-    socketRef.current = io('http://localhost:5000');
+    socketRef.current = io(`${window.API_URL}`);
     socketRef.current.emit('join', { role: user?.role || 'student' });
 
     // Handle student alerts
@@ -144,7 +144,7 @@ export default function Dashboard() {
   const fetchTimetable = async () => {
     try {
       const q = user?.role === 'student' ? `course=${profile?.course}&semester=${profile?.semester}` : '';
-      const response = await fetch(`http://localhost:5000/api/timetable?${q}`, {
+      const response = await fetch(`${window.API_URL}/api/timetable?${q}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (response.ok) {
@@ -166,7 +166,7 @@ export default function Dashboard() {
 
   const fetchLeaves = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/leaves', {
+      const res = await fetch(`${window.API_URL}/api/leaves`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -181,9 +181,9 @@ export default function Dashboard() {
   const fetchAdminData = async () => {
     try {
       const authHeader = { 'Authorization': `Bearer ${token}` };
-      const sRes = await fetch('http://localhost:5000/api/admin/students', { headers: authHeader });
-      const fRes = await fetch('http://localhost:5000/api/admin/faculty', { headers: authHeader });
-      const bRes = await fetch('http://localhost:5000/api/books', { headers: authHeader });
+      const sRes = await fetch(`${window.API_URL}/api/admin/students`, { headers: authHeader });
+      const fRes = await fetch(`${window.API_URL}/api/admin/faculty`, { headers: authHeader });
+      const bRes = await fetch(`${window.API_URL}/api/books`, { headers: authHeader });
 
       if (sRes.ok) setStudentList(await sRes.json());
       if (fRes.ok) setFacultyList(await fRes.json());
@@ -228,7 +228,7 @@ export default function Dashboard() {
 
       // Submit attendance record to database
       try {
-        await fetch('http://localhost:5000/api/attendance/mark', {
+        await fetch(`${window.API_URL}/api/attendance/mark`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -285,7 +285,7 @@ export default function Dashboard() {
   const handleCreateExam = async () => {
     if (!examTitle || !examSubject) return;
     try {
-      const res = await fetch('http://localhost:5000/api/exams', {
+      const res = await fetch(`${window.API_URL}/api/exams`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -313,7 +313,7 @@ export default function Dashboard() {
 
   const handleUpdateLeave = async (leaveId, status) => {
     try {
-      const res = await fetch('http://localhost:5000/api/leaves/status', {
+      const res = await fetch(`${window.API_URL}/api/leaves/status`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -333,7 +333,7 @@ export default function Dashboard() {
   const handleAdminCreateUser = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:5000/api/auth/create-user', {
+      const res = await fetch(`${window.API_URL}/api/auth/create-user`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -373,7 +373,7 @@ export default function Dashboard() {
     e.preventDefault();
     if (!resetPassUser.userId || !resetPassUser.newPassword) return;
     try {
-      const res = await fetch('http://localhost:5000/api/auth/reset-password', {
+      const res = await fetch(`${window.API_URL}/api/auth/reset-password`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -393,7 +393,7 @@ export default function Dashboard() {
   const handleAdminCreateTimetable = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:5000/api/timetable', {
+      const res = await fetch(`${window.API_URL}/api/timetable`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -414,7 +414,7 @@ export default function Dashboard() {
     e.preventDefault();
     if (!newBook.title || !newBook.author) return;
     try {
-      const res = await fetch('http://localhost:5000/api/books', {
+      const res = await fetch(`${window.API_URL}/api/books`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

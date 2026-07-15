@@ -42,7 +42,7 @@ export default function OnlineExam() {
   const fetchExamQuestions = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`http://localhost:5000/api/exams/${examId}/questions`, {
+      const res = await fetch(`${window.API_URL}/api/exams/${examId}/questions`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -110,7 +110,7 @@ export default function OnlineExam() {
     setSubmitting(true);
 
     try {
-      const res = await fetch('http://localhost:5000/api/exams/submit', {
+      const res = await fetch(`${window.API_URL}/api/exams/submit`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

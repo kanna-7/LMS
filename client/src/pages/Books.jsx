@@ -176,7 +176,7 @@ class Car extends Vehicle {
 
   const fetchBooks = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/books', {
+      const res = await fetch(`${window.API_URL}/api/books`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {

@@ -29,7 +29,7 @@ export default function Dojo() {
 
   const fetchProblems = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/dojo/problems', {
+      const res = await fetch(`${window.API_URL}/api/dojo/problems`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -42,7 +42,7 @@ export default function Dojo() {
 
   const fetchLeaderboard = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/dojo/leaderboard', {
+      const res = await fetch(`${window.API_URL}/api/dojo/leaderboard`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {

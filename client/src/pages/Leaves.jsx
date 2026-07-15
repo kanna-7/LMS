@@ -21,7 +21,7 @@ export default function Leaves() {
 
   const fetchLeaves = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/leaves', {
+      const res = await fetch(`${window.API_URL}/api/leaves`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -40,7 +40,7 @@ export default function Leaves() {
     setSuccess(false);
 
     try {
-      const res = await fetch('http://localhost:5000/api/leaves/apply', {
+      const res = await fetch(`${window.API_URL}/api/leaves/apply`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

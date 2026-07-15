@@ -58,7 +58,7 @@ export default function CodingIDE() {
   const fetchProblemDetails = async () => {
     try {
       setLoading(true);
-      const res = await fetch('http://localhost:5000/api/dojo/problems', {
+      const res = await fetch(`${window.API_URL}/api/dojo/problems`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -135,7 +135,7 @@ export default function CodingIDE() {
     setTestOutput('');
 
     try {
-      const res = await fetch('http://localhost:5000/api/dojo/run', {
+      const res = await fetch(`${window.API_URL}/api/dojo/run`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -170,7 +170,7 @@ export default function CodingIDE() {
     setConsoleTab('testcases');
 
     try {
-      const res = await fetch('http://localhost:5000/api/dojo/submit', {
+      const res = await fetch(`${window.API_URL}/api/dojo/submit`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

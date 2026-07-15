@@ -16,7 +16,7 @@ export default function Navbar() {
 
   useEffect(() => {
     // Setup socket client for real-time announcements
-    const socket = io('http://localhost:5000');
+    const socket = io(window.API_URL);
     socket.emit('join', { role: user?.role || 'student' });
 
     socket.on('liveClassStarted', (data) => {
